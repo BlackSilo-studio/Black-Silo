@@ -523,6 +523,7 @@ button { font: inherit; color: inherit; }
 .card.compact { right: auto; max-width: calc(100vw - 218px - var(--safe-l) - var(--safe-r)); min-height: 0; grid-template-columns: auto 1fr; padding: 4px 6px; gap: 6px; }
 .card.compact .card-head { font-size: 11.5px; max-width: 120px; padding-right: 6px; }
 .card.compact .card-head span { font-size: 10px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+.card-head > span { display: block; background: none; padding: 0; font-size: 11px; margin-top: 2px; }
 .unit-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .unit-row .roster { margin-bottom: 0; flex: 0 1 auto; min-width: 0; align-items: center; }
 .unit-row .cmds { flex: 0 0 auto; }
@@ -629,13 +630,44 @@ button { font: inherit; color: inherit; }
 .soc-row.out { border-color: #6d5a2a; background: rgba(255,178,26,0.08); }
 .spin { width: 14px; height: 14px; border: 2px solid rgba(255,178,26,0.3); border-top-color: var(--amber); border-radius: 50%; animation: spin 0.9s linear infinite; flex: none; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.net-tag { position: absolute; top: calc(52px + var(--safe-t)); left: 50%; transform: translateX(-50%); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber); background: rgba(10,12,10,0.6); padding: 3px 10px; pointer-events: none; }
-.net-tag[hidden], .net-wait[hidden] { display: none; }
+.res.net-tag b { color: var(--amber); font-size: 15px; max-width: 150px; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.res.net-tag[hidden], .net-wait[hidden] { display: none; }
 .net-wait { position: absolute; left: 50%; top: 36%; transform: translate(-50%, -50%); width: min(380px, 70vw); background: rgba(14,18,15,0.95); border: 1px solid var(--line-soft); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; text-align: center; pointer-events: auto; z-index: 15; }
 .net-wait b { font-size: 16px; color: var(--amber); letter-spacing: 0.06em; }
 .net-wait span { font-size: 13px; color: #d9d5c7; line-height: 1.45; }
 .net-wait .btn[hidden] { display: none; }
 .btn.link.danger-link { color: #ff8a7a; margin-left: auto; }
+
+/* Slimmer construction bar on phones (keeps more of the battle in view). */
+@media (max-height: 520px) {
+  .card { grid-template-columns: 88px 1fr; padding: 3px 5px; min-height: 0; gap: 5px; }
+  .card-head { font-size: 10px; padding-right: 5px; }
+  .card-head small { font-size: 8.5px; }
+  .building-heading .ph { width: 44px; height: 33px; flex-basis: 44px; }
+  .building-heading svg { width: 28px; height: 28px; flex-basis: 28px; }
+  .cmds { gap: 4px; }
+  .cmd { min-height: 40px; flex-basis: 54px; padding: 2px; }
+  .cmds.two .cmd, .cmds.three .cmd { flex-basis: 84px; }
+  .cmd svg { width: 17px; height: 17px; }
+  .cmd b { font-size: 9px; }
+  .cmd span { font-size: 8.5px; }
+  .cmd.photo { flex-basis: 54px; }
+  .cmd.photo .pic { aspect-ratio: 2 / 1; }
+  .cmd.photo .cap { padding: 1px 1px 2px; }
+  .cmd.photo .cap b { font-size: 8.5px; }
+  .cmd.photo .cap small, .cmd.photo.locked .cap small { font-size: 8px; }
+  .cmd.photo kbd, .cmd kbd { font-size: 8px; }
+  .cmd.repair { flex-basis: 76px; }
+  .cmd.sell { flex-basis: 58px; }
+  .hint { font-size: 9.5px; margin-top: 1px; }
+  .res.net-tag b { font-size: 13px; max-width: 120px; }
+  .card.compact .card-head { font-size: 9.5px; max-width: 88px; padding-right: 5px; letter-spacing: 0.04em; }
+  .card.compact .card-head span, .card-head > span { font-size: 9px; margin-top: 1px; padding: 0; }
+  /* Messages sit below the top bar, clear of supplies, time and the online name. */
+  .alerts { top: calc(56px + var(--safe-t)); left: 60%; width: min(380px, 46vw); }
+  .alert { font-size: 11.5px; padding: 4px 10px; }
+}
+.res:has(+ .net-tag[hidden]) { border-right: 0; }
 
 #errbox{position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#2a0d0d;color:#ffd7d2;font:12px/1.4 monospace;padding:10px;border:1px solid #ff6b5e;border-radius:6px;white-space:pre-wrap;max-height:40vh;overflow:auto;display:none}
 </style>
