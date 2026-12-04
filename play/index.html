@@ -669,6 +669,16 @@ button { font: inherit; color: inherit; }
 }
 .res:has(+ .net-tag[hidden]) { border-right: 0; }
 
+.net-q { display: flex !important; align-items: center; gap: 5px; white-space: nowrap; }
+.net-q em { font-style: normal; }
+.pdot { width: 7px; height: 7px; border-radius: 50%; background: #6b736c; flex: none; }
+.net-q[data-q="good"] .pdot { background: #4cd964; box-shadow: 0 0 6px #4cd964aa; }
+.net-q[data-q="fair"] .pdot { background: #ffb21a; box-shadow: 0 0 6px #ffb21aaa; }
+.net-q[data-q="poor"] .pdot, .net-q[data-q="off"] .pdot { background: #ff4b3e; box-shadow: 0 0 6px #ff4b3eaa; animation: urgent 1s ease-in-out infinite; }
+.net-q[data-q="good"] em { color: #9fd59a; }
+.net-q[data-q="fair"] em { color: var(--amber); }
+.net-q[data-q="poor"] em, .net-q[data-q="off"] em { color: #ff8a7a; }
+
 #errbox{position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#2a0d0d;color:#ffd7d2;font:12px/1.4 monospace;padding:10px;border:1px solid #ff6b5e;border-radius:6px;white-space:pre-wrap;max-height:40vh;overflow:auto;display:none}
 </style>
 <script>
