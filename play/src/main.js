@@ -8,7 +8,7 @@ import{a as L}from"./c-K5ZUJ7CH.js";import"./c-D4HF7CY7.js";import{a as ut,b as 
 <section class="screen title" data-screen="title">
   <div class="cine-fade"></div>
   <div class="title-shade"></div>
-  <div class="build-tag">build 104 \xB7 \xA9 2026 BlackSilo Studio</div>
+  <div class="build-tag">build 105 \xB7 \xA9 2026 BlackSilo Studio</div>
   <nav class="menu-rail">
     <div class="brand"><img class="brand-logo" src="${qt}" alt="Black Silo patch" width="132" height="132"><div class="wordmark"><span>BLACK SILO</span><em>END OF DAYS</em></div></div>
     <button class="menu-deploy" data-act="deploy">Deploy</button>

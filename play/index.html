@@ -660,6 +660,17 @@ button { font: inherit; color: inherit; }
   .cmd.repair { flex-basis: 76px; }
   .cmd.sell { flex-basis: 58px; }
   .hint { font-size: 9.5px; margin-top: 1px; }
+  /* Production bar: short tiles side by side, none stretched to the tallest one. */
+  .card-body .cmds { align-items: flex-start; }
+  .card-body .cmd.photo { flex-basis: 52px; }
+  .card-body .cmd.photo .pic { aspect-ratio: 5 / 4; }
+  .card-body .cmd.photo .pic .ph { object-position: 50% 28%; }
+  .card-body .cmd.upg { flex-basis: 92px; min-height: 0; height: 64px; padding: 5px 7px; justify-content: center; }
+  .card-body .cmd.upg b { font-size: 10.5px; }
+  .card-body .cmd.upg span { font-size: 9.5px; }
+  .card-body .cmd.upg small { display: none; }
+  .card-body .cmd.sell, .card-body .cmd.repair, .card-body .cmd[data-cmd="dequeue"] { min-height: 0; height: 64px; }
+  .card-body > .hint { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .res.net-tag b { font-size: 13px; max-width: 120px; }
   .card.compact .card-head { font-size: 9.5px; max-width: 88px; padding-right: 5px; letter-spacing: 0.04em; }
   .card.compact .card-head span, .card-head > span { font-size: 9px; margin-top: 1px; padding: 0; }
