@@ -13,8 +13,8 @@ import"./c-7EULLVKI.js";import*as r from"three";import{EffectComposer as p}from"
       gl_FragColor = vec4(clamp(col, 0.0, 1.0), c.a);
     }`},v={uniforms:{tDiffuse:{value:null},dir:{value:new r.Vector2(1,0)},res:{value:new r.Vector2(1280,720)}},vertexShader:"varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",fragmentShader:`uniform sampler2D tDiffuse; uniform vec2 dir; uniform vec2 res; varying vec2 vUv;
     void main(){
-      float k = smoothstep(0.2, 0.5, abs(vUv.y - 0.52));
-      float r = k * res.y * 0.0062;
+      float k = smoothstep(0.24, 0.52, abs(vUv.y - 0.52));
+      float r = k * res.y * 0.0048;
       if (r < 0.3) { gl_FragColor = texture2D(tDiffuse, vUv); return; }
       vec4 s = vec4(0.0); float w = 0.0;
       for (int i = -6; i <= 6; i++) { float f = float(i) / 6.0; float g = exp(-f * f * 2.0); s += texture2D(tDiffuse, vUv + dir * f * r / res) * g; w += g; }
