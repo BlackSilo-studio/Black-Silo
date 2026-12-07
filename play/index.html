@@ -851,6 +851,41 @@ button { font: inherit; color: inherit; }
 .msg-who, .bchat-vs, .chat-toast span, .chat-who span { background: none !important; padding: 0 !important; border: 0 !important; }
 .msg-who { margin: 0 0 2px 4px !important; }
 
+/* ─── Boot Camp ─────────────────────────────────────────────── */
+.boot-item b { color: #ffcf5a; }
+.boot-item small { color: #cfe9b8; }
+.boot-prompt { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 60; width: min(520px, 86vw); padding: 18px 22px 20px; background: rgba(12, 15, 12, 0.94); border: 1px solid #ffb43355; border-top: 3px solid #ffb433; border-radius: 6px; box-shadow: 0 18px 60px #000a; }
+.boot-prompt h3 { margin: 0 0 8px; font-size: 22px; letter-spacing: .04em; color: #ffcf5a; }
+.boot-prompt p { margin: 0 0 14px; line-height: 1.45; color: #dfe6da; font-size: 14px; }
+.boot-prompt-btns { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; }
+.boot-prompt-btns .menu-deploy { flex: 1 1 200px; margin: 0; }
+.boot-prompt-btns .mcard { flex: 1 1 160px; }
+.boot-panel { position: absolute; right: 10px; top: 74px; z-index: 40; width: min(340px, 40vw); padding: 10px 12px 12px; background: rgba(10, 13, 10, 0.9); border: 1px solid #ffb43344; border-left: 3px solid #ffb433; border-radius: 6px; color: #e9eee4; pointer-events: auto; box-shadow: 0 10px 30px #0008; }
+.boot-panel.pop { animation: bootPop .45s ease-out; }
+@keyframes bootPop { 0% { transform: translateX(14px); opacity: .4; } 100% { transform: none; opacity: 1; } }
+.boot-top { display: flex; align-items: center; gap: 6px; }
+.boot-count { flex: 1; font-size: 10px; letter-spacing: .14em; color: #ffcf5a; font-weight: 700; }
+.boot-top button { background: #ffffff14; border: 0; color: #fff; border-radius: 4px; width: 30px; height: 26px; font-size: 13px; cursor: pointer; }
+.boot-title { margin: 6px 0 4px; font-size: 16px; letter-spacing: .02em; }
+.boot-text { margin: 0 0 8px; font-size: 13px; line-height: 1.42; color: #d5ddd0; }
+.boot-btns { display: flex; gap: 8px; }
+.boot-btns button { border: 0; border-radius: 4px; padding: 7px 12px; font-weight: 700; cursor: pointer; }
+.boot-next { background: #ffb433; color: #1a1408; }
+.boot-again { background: #ffffff18; color: #e9eee4; }
+.boot-end[hidden], .boot-next[hidden] { display: none !important; }
+.boot-end { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.boot-end .menu-deploy { margin: 0; font-size: 13px; letter-spacing: .06em; padding: 8px; white-space: nowrap; }
+.tut-glow { position: relative; z-index: 2; animation: tutGlow 1.1s ease-in-out infinite; outline: 2px solid #ffcf5a; outline-offset: 1px; }
+@keyframes tutGlow { 0%, 100% { box-shadow: 0 0 0 0 #ffcf5a00, inset 0 0 0 0 #ffcf5a00; } 50% { box-shadow: 0 0 16px 4px #ffcf5acc, inset 0 0 10px #ffcf5a55; } }
+@media (max-height: 520px) {
+  .boot-panel { top: 58px; width: min(300px, 36vw); padding: 8px 10px 10px; }
+  .boot-title { font-size: 14px; margin: 4px 0 2px; }
+  .boot-text { font-size: 11.5px; line-height: 1.35; margin-bottom: 6px; }
+  .boot-btns button { padding: 5px 10px; font-size: 12px; }
+}
+
+.booting .orders ol { list-style: none; padding-left: 12px; }
+
 #errbox{position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#2a0d0d;color:#ffd7d2;font:12px/1.4 monospace;padding:10px;border:1px solid #ff6b5e;border-radius:6px;white-space:pre-wrap;max-height:40vh;overflow:auto;display:none}
 </style>
 <script>
