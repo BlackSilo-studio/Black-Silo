@@ -636,6 +636,7 @@ button { font: inherit; color: inherit; }
 .net-wait { position: absolute; left: 50%; top: 36%; transform: translate(-50%, -50%); width: min(380px, 70vw); background: rgba(14,18,15,0.95); border: 1px solid var(--line-soft); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; text-align: center; pointer-events: auto; z-index: 15; }
 .net-wait b { font-size: 16px; color: var(--amber); letter-spacing: 0.06em; }
 .net-wait span { font-size: 13px; color: #d9d5c7; line-height: 1.45; }
+.net-wait .sync-code { display: block; margin-top: 8px; font-size: 11px; color: #9fd0ff; font-family: ui-monospace, monospace; word-break: break-word; user-select: text; }
 .net-wait .btn[hidden] { display: none; }
 .net-wait.away { border-color: rgba(255,190,80,0.55); }
 .net-wait .net-count { display: block; font-style: normal; font-size: 34px; font-weight: 700; color: #fff; letter-spacing: 0.08em; margin-top: 6px; font-variant-numeric: tabular-nums; }
@@ -912,6 +913,6 @@ button { font: inherit; color: inherit; }
 <div id="ui"></div>
 <div class="tap-start" id="tap-start" hidden><div class="tap-inner"><div class="tap-mark">BLACK SILO <em>END OF DAYS</em></div><div class="tap-cta">Tap anywhere to start</div><div class="tap-sub">Opens in full screen, landscape</div></div></div>
 <div class="rotate-hint">Tip: turn your phone sideways for the best view</div>
-<script type="module" src="./src/main.js"></script>
+<script type="module" src="./src/main.js?v=115"></script>
 </body>
 </html>
