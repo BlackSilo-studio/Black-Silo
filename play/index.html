@@ -910,7 +910,7 @@ button { font: inherit; color: inherit; }
 <script>
 (function(){
   function show(m){var b=document.getElementById('errbox');if(!b){b=document.createElement('div');b.id='errbox';document.body.appendChild(b)}b.style.display='block';b.textContent+=(b.textContent?'\n':'')+'Error: '+m}
-  window.addEventListener('error',function(e){show((e.message||'')+' '+(e.filename||'').split('/').pop()+':'+(e.lineno||''))});
+  window.addEventListener('error',function(e){if(/firebase-/.test(e.filename||'')&&/reading 'hidden'/.test(e.message||''))return;show((e.message||'')+' '+(e.filename||'').split('/').pop()+':'+(e.lineno||''))});
   window.addEventListener('unhandledrejection',function(e){var r=e.reason;show(r&&r.stack?r.stack.split('\n').slice(0,3).join(' | '):String(r))});
 })();
 </script>
@@ -921,6 +921,6 @@ button { font: inherit; color: inherit; }
 <div id="ui"></div>
 <div class="tap-start" id="tap-start" hidden><div class="tap-inner"><div class="tap-mark">BLACK SILO <em>END OF DAYS</em></div><div class="tap-cta">Tap anywhere to start</div><div class="tap-sub">Opens in full screen, landscape</div></div></div>
 <div class="rotate-hint">Tip: turn your phone sideways for the best view</div>
-<script type="module" src="./src/main.js?v=121"></script>
+<script type="module" src="./src/main.js?v=122"></script>
 </body>
 </html>
