@@ -688,6 +688,14 @@ button { font: inherit; color: inherit; }
 .net-q em { font-style: normal; }
 .net-via { font-style: normal; font-size: 9px; letter-spacing: .06em; margin-left: 2px; text-transform: none; padding: 1px 5px; border-radius: 3px; background: #ffffff12; color: #b9c2b4; white-space: nowrap; }
 .res.net-tag { pointer-events: auto; cursor: pointer; }
+/* Nuclear countdowns in the top bar: the enemy's in red, yours in blue; amber with ⏸ while hacked. */
+.res.nuke-tag .lbl { white-space: nowrap; }
+.res.nuke-tag.foe { background: rgba(120, 18, 14, 0.55); }
+.res.nuke-tag.foe b { color: #ff6a55; }
+.res.nuke-tag.own b { color: #6fc8ff; }
+.res.nuke-tag[data-state='paused'] b, .res.nuke-tag[data-state='paused'] .lbl { color: #ffc23a; }
+.res.nuke-tag[data-state='launch'] b, .res.nuke-tag[data-state='ready'] b { animation: nuke-blink 0.8s steps(2) infinite; }
+@keyframes nuke-blink { 50% { opacity: 0.25; } }
 .net-via[data-link="relay"] { color: #9fe8ff; background: #2aa6d822; }
 .net-via[data-link="direct"] { color: #9fe8ff; background: #2aa6d822; }
 .net-via[data-link="server"] { color: #d8c79a; }
@@ -913,6 +921,6 @@ button { font: inherit; color: inherit; }
 <div id="ui"></div>
 <div class="tap-start" id="tap-start" hidden><div class="tap-inner"><div class="tap-mark">BLACK SILO <em>END OF DAYS</em></div><div class="tap-cta">Tap anywhere to start</div><div class="tap-sub">Opens in full screen, landscape</div></div></div>
 <div class="rotate-hint">Tip: turn your phone sideways for the best view</div>
-<script type="module" src="./src/main.js?v=120"></script>
+<script type="module" src="./src/main.js?v=121"></script>
 </body>
 </html>
