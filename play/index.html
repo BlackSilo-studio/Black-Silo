@@ -905,6 +905,19 @@ button { font: inherit; color: inherit; }
 
 .booting .orders ol { list-style: none; padding-left: 12px; }
 
+/* Online results: connection report under the battle statistics. */
+.net-report { border: 1px solid var(--line-soft); background: var(--panel); padding: 8px 12px; margin-bottom: 10px; text-align: left; font-size: 12px; animation: fadeUp 0.6s ease 0.9s both; }
+.net-report h4 { margin: 0 0 4px; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.net-report div { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; }
+.net-report span { color: var(--muted); }
+.net-report b { font-weight: 600; }
+.net-report em { font-style: normal; color: var(--muted); font-weight: 400; }
+.net-report .good { color: #5ee08a; }
+.net-report .warn { color: #ffc048; }
+.net-report .bad { color: #ff6a5a; }
+.net-report p { margin: 4px 0 0; font-size: 10px; color: var(--muted); word-break: break-all; }
+.net-report div span { background: none; padding: 0; border: 0; font-size: 12px; letter-spacing: 0; text-transform: none; }
+
 #errbox{position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#2a0d0d;color:#ffd7d2;font:12px/1.4 monospace;padding:10px;border:1px solid #ff6b5e;border-radius:6px;white-space:pre-wrap;max-height:40vh;overflow:auto;display:none}
 </style>
 <script>
@@ -921,6 +934,6 @@ button { font: inherit; color: inherit; }
 <div id="ui"></div>
 <div class="tap-start" id="tap-start" hidden><div class="tap-inner"><div class="tap-mark">BLACK SILO <em>END OF DAYS</em></div><div class="tap-cta">Tap anywhere to start</div><div class="tap-sub">Opens in full screen, landscape</div></div></div>
 <div class="rotate-hint">Tip: turn your phone sideways for the best view</div>
-<script type="module" src="./src/main.js?v=122"></script>
+<script type="module" src="./src/main.js?v=123"></script>
 </body>
 </html>
