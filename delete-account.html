@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://*.firebasedatabase.app; connect-src 'self' https://www.gstatic.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://*.firebaseapp.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Delete your account · Black Silo: End of Days</title><link rel="stylesheet" href="style.css">
+<style>
+form, .done { display: grid; gap: 10px; max-width: 360px; margin: 16px 0; }
+input { font: inherit; padding: 10px 12px; border: 1px solid #555; background: #111; color: #eee; border-radius: 4px; }
+button { font: inherit; padding: 11px 14px; border: 0; border-radius: 4px; cursor: pointer; font-weight: 600; }
+.go { background: #ffb21e; color: #111; }
+.danger { background: #c9302c; color: #fff; }
+.msg { min-height: 1.2em; }
+.msg.bad { color: #ff7a6a; }
+.msg.ok { color: #6be08f; }
+[hidden] { display: none !important; }
+</style></head><body><main>
+<p class="top"><a href="./">← BLACK SILO</a></p>
+<h1>DELETE YOUR ACCOUNT</h1>
+<p>This page deletes your <b>Black Silo: End of Days</b> online account and all of its data: your username, email login, wins and losses, friends and friend requests, private messages, online status, blocks and reports. Playing against the computer does not need an account and is not affected. <b>This cannot be undone.</b></p>
+<h2>In the game</h2>
+<p>Open <b>Online</b> in the main menu, sign in, then tap <b>Delete account</b> twice.</p>
+<h2>Here on the web</h2>
+<form id="signin">
+  <input name="email" type="email" placeholder="Email" autocomplete="email" required>
+  <input name="pass" type="password" placeholder="Password" autocomplete="current-password" required>
+  <button class="go" type="submit">Sign in</button>
+</form>
+<form id="confirm" hidden>
+  <p>Signed in as <b id="who"></b>. Type <b>DELETE</b> to confirm.</p>
+  <input name="word" autocomplete="off" placeholder="DELETE">
+  <button class="danger" type="submit">Delete my account forever</button>
+</form>
+<p class="done" id="done" hidden>Your account and all of its data have been deleted.</p>
+<p class="msg" id="msg"></p>
+<h2>By email</h2>
+<p>You can also write to <a href="mailto:blacksilo.studio@gmail.com?subject=Delete%20my%20Black%20Silo%20account">blacksilo.studio@gmail.com</a> from the email address you signed up with. We delete the account and its data within 30 days. See the <a href="privacy.html">Privacy Policy</a>.</p>
+<footer>© 2026 BlackSilo Studio · <a href="./">Home</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></footer>
+</main>
+<script type="module">
+const SDK = 'https://www.gstatic.com/firebasejs/12.11.0/'
+const CONFIG = {
+  apiKey: 'AIzaSyDT6M8vaAtqGCqYR5x3aC2hgnXm-YdniDw',
+  authDomain: 'black-silo.firebaseapp.com',
+  databaseURL: 'https://black-silo-default-rtdb.europe-west1.firebasedatabase.app',
+  projectId: 'black-silo',
+  appId: '1:883097222032:web:3cd491c661f64e5e8a9115',
+}
+const $ = id => document.getElementById(id)
+const say = (t, ok = false) => { $('msg').textContent = t; $('msg').className = 'msg ' + (t ? (ok ? 'ok' : 'bad') : '') }
+const nice = e => {
+  const c = String(e && e.code || '')
+  if (c.includes('invalid-credential') || c.includes('wrong-password') || c.includes('user-not-found')) return 'Email or password is not right.'
+  if (c.includes('too-many-requests')) return 'Too many tries. Please wait a few minutes.'
+  if (c.includes('network')) return 'No connection. Check your internet and try again.'
+  return 'Something went wrong. Please try again, or email us.'
+}
+let A, D, auth, db
+try {
+  const [app, a, d] = await Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-auth.js'), import(SDK + 'firebase-database.js')])
+  A = a; D = d
+  const fb = app.initializeApp(CONFIG)
+  auth = A.getAuth(fb); db = D.getDatabase(fb)
+} catch { say('Could not load the sign-in service. Please try again, or email us.') }
+
+$('signin').addEventListener('submit', async ev => {
+  ev.preventDefault()
+  if (!auth) return
+  const f = ev.target
+  say('Signing in…', true)
+  try {
+    const cred = await A.signInWithEmailAndPassword(auth, f.email.value.trim(), f.pass.value)
+    const snap = await D.get(D.ref(db, 'users/' + cred.user.uid + '/name')).catch(() => null)
+    $('who').textContent = (snap && snap.val()) || cred.user.email
+    $('signin').hidden = true
+    $('confirm').hidden = false
+    say('')
+  } catch (e) { say(nice(e)) }
+})
+
+$('confirm').addEventListener('submit', async ev => {
+  ev.preventDefault()
+  if (ev.target.word.value.trim().toUpperCase() !== 'DELETE') return say('Type DELETE to confirm.')
+  const user = auth.currentUser
+  if (!user) return say('Please sign in again.')
+  const uid = user.uid
+  say('Deleting…', true)
+  try {
+    const name = (await D.get(D.ref(db, 'users/' + uid + '/name')).catch(() => null))?.val()
+    const fr = await D.get(D.ref(db, 'friends/' + uid)).catch(() => null)
+    const friends = Object.keys((fr && fr.val()) || {})
+    // Conversations and notes left with friends, then blocks and reports (each on its own).
+    for (const f of friends) {
+      const [a, b] = uid < f ? [uid, f] : [f, uid]
+      await D.remove(D.ref(db, 'dms/' + a + '/' + b)).catch(() => {})
+      await D.remove(D.ref(db, 'inbox/' + f + '/' + uid)).catch(() => {})
+    }
+    await D.remove(D.ref(db, 'blocks/' + uid)).catch(() => {})
+    await D.remove(D.ref(db, 'reports/' + uid)).catch(() => {})
+    const updates = { ['users/' + uid]: null, ['friends/' + uid]: null, ['presence/' + uid]: null, ['invites/' + uid]: null, ['requests/' + uid]: null, ['inbox/' + uid]: null }
+    for (const f of friends) updates['friends/' + f + '/' + uid] = null
+    if (name) updates['usernames/' + String(name).toLowerCase()] = null
+    await D.update(D.ref(db), updates)
+    await user.delete()
+    $('confirm').hidden = true
+    $('done').hidden = false
+    say('')
+  } catch (e) {
+    if (String(e && e.code || '').includes('requires-recent-login')) {
+      await A.signOut(auth).catch(() => {})
+      $('confirm').hidden = true; $('signin').hidden = false
+      return say('For safety, please sign in again, then confirm once more.')
+    }
+    say(nice(e))
+  }
+})
+</script>
+</body></html>
