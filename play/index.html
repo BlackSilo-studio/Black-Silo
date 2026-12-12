@@ -567,6 +567,10 @@ button { font: inherit; color: inherit; }
 .acct-tabs button.on { background: rgba(255,178,26,0.14); color: var(--amber); box-shadow: inset 0 -2px 0 var(--amber); }
 .acct-f { display: flex; flex-direction: column; gap: 3px; }
 .acct-f span { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.pw-wrap { position: relative; display: block; }
+.pw-wrap input { width: 100%; padding-right: 84px; box-sizing: border-box; }
+.pw-eye { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); background: none; border: 1px solid var(--line, #444); color: var(--accent, #f5b21a); font: inherit; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; padding: 6px 10px; cursor: pointer; }
+.acct-rule { margin: -4px 0 6px; font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
 .acct-f input { font: inherit; font-size: 16px; color: var(--text); background: #0b0f0c; border: 1px solid #39423a; padding: 9px 11px; border-radius: 0; outline: none; width: 100%; box-sizing: border-box; }
 .acct-f input:focus { border-color: var(--amber); }
 .acct-f input::placeholder { color: #5f6a60; }
@@ -952,6 +956,6 @@ button { font: inherit; color: inherit; }
 <div id="ui"></div>
 <div class="tap-start" id="tap-start" hidden><div class="tap-inner"><div class="tap-mark">BLACK SILO <em>END OF DAYS</em></div><div class="tap-cta">Tap anywhere to start</div><div class="tap-sub">Opens in full screen, landscape</div></div></div>
 <div class="rotate-hint">Tip: turn your phone sideways for the best view</div>
-<script type="module" src="./src/main.js?v=126"></script>
+<script type="module" src="./src/main.js?v=127"></script>
 </body>
 </html>
