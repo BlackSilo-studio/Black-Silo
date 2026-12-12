@@ -1,3 +1,176 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Black Silo: End of Days</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0d10;color:#e8e2d4;font-family:system-ui,sans-serif;text-align:center}a{display:inline-block;margin-top:24px;padding:16px 36px;background:#c8401e;color:#fff;text-decoration:none;font-weight:700;letter-spacing:.12em;border-radius:4px}</style></head>
-<body><div><h1 style="letter-spacing:.2em">BLACK SILO</h1><p>END OF DAYS. Website coming soon.</p><a href="play/">PLAY NOW</a><p style="margin-top:28px;font-size:13px;color:#9a9486;max-width:440px;line-height:1.5">Device requirements: a 2021 or newer phone with 6 GB RAM recommended (minimum 4 GB RAM, WebGL 2) and an up-to-date Chrome. Play in landscape.</p><p style="margin-top:34px;font-size:12px;color:#6f6a5e">© 2026 BlackSilo Studio. All rights reserved. · <a style="all:unset;cursor:pointer;color:#9a9486;text-decoration:underline" href="terms.html">Terms of Use</a> · <a style="all:unset;cursor:pointer;color:#9a9486;text-decoration:underline" href="privacy.html">Privacy Policy</a></p></div></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Black Silo: End of Days · Real-time strategy for your phone</title>
+<meta name="description" content="Build a base, command an army and stop the great launch. A real-time strategy game for Android and iPhone, with online 1v1 battles.">
+<meta name="theme-color" content="#0c0f0d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta property="og:title" content="Black Silo: End of Days">
+<meta property="og:description" content="Real-time strategy for your phone. Build, command, stop the launch.">
+<meta property="og:image" content="img/hero.jpg">
+<style>
+@font-face { font-family: 'ManusCC0'; src: url('fonts/ManusCC0-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'ManusCC0'; src: url('fonts/ManusCC0-Bold.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+:root { --bg: #0c0f0d; --panel: #141915; --line: rgba(255, 178, 26, 0.32); --amber: #ffb21a; --text: #ece9db; --muted: #9aa190;
+  --cut: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 'ManusCC0', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--amber); }
+img { display: block; max-width: 100%; }
+
+/* Hero */
+.hero { position: relative; min-height: 100svh; display: grid; align-items: end; padding: 0 6vw 9vh; overflow: hidden; }
+.hero::before { content: ''; position: absolute; inset: 0; background: url('img/hero.jpg') center / cover no-repeat; transform: scale(1.04); animation: drift 24s ease-in-out infinite alternate; }
+.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(12,15,13,0.15) 0%, rgba(12,15,13,0.35) 45%, rgba(12,15,13,0.96) 100%), linear-gradient(90deg, rgba(12,15,13,0.85) 0%, rgba(12,15,13,0) 60%); }
+@keyframes drift { to { transform: scale(1.12) translate(-1.5%, -1%); } }
+@media (prefers-reduced-motion: reduce) { .hero::before { animation: none; } }
+.hero-inner { position: relative; z-index: 1; max-width: 640px; }
+.brand { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.brand img { width: 76px; height: 76px; border-radius: 50%; }
+.brand span { font-size: 13px; letter-spacing: 0.32em; color: var(--muted); text-transform: uppercase; }
+h1 { margin: 0; font-size: clamp(44px, 9vw, 92px); line-height: 0.95; letter-spacing: 0.08em; font-weight: 700; }
+h1 em { display: block; font-style: normal; font-size: 0.36em; letter-spacing: 0.42em; color: var(--amber); margin-top: 12px; }
+.lead { font-size: clamp(17px, 2.2vw, 21px); color: #d9d6c8; margin: 22px 0 28px; max-width: 34em; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px; font: 700 15px 'ManusCC0', system-ui, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; border: 0; cursor: pointer; clip-path: var(--cut); }
+.btn.primary { background: var(--amber); color: #15120a; }
+.btn.primary:hover { background: #ffc54d; }
+.btn.ghost { background: rgba(255, 178, 26, 0.12); color: var(--amber); box-shadow: inset 0 0 0 1px var(--line); }
+.btn.ghost:hover { background: rgba(255, 178, 26, 0.2); }
+.btn[hidden] { display: none; }
+.install-note { flex-basis: 100%; font-size: 14px; color: var(--muted); margin: 4px 0 0; min-height: 1.2em; }
+
+/* Sections */
+section { padding: 72px 6vw; }
+.kicker { font-size: 12px; letter-spacing: 0.34em; text-transform: uppercase; color: var(--amber); margin: 0 0 10px; }
+h2 { margin: 0 0 28px; font-size: clamp(28px, 4vw, 40px); letter-spacing: 0.06em; line-height: 1.1; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card { background: var(--panel); padding: 22px 22px 24px; clip-path: var(--cut); box-shadow: inset 0 0 0 1px rgba(233, 230, 216, 0.08); }
+.card h3 { margin: 0 0 8px; font-size: 18px; letter-spacing: 0.05em; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+.card .n { color: var(--amber); font-size: 12px; letter-spacing: 0.3em; display: block; margin-bottom: 10px; }
+
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.gallery figure { margin: 0; position: relative; overflow: hidden; clip-path: var(--cut); background: #000; }
+.gallery img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 0.6s ease; }
+.gallery figure:hover img { transform: scale(1.04); }
+.gallery figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 16px 12px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; background: linear-gradient(transparent, rgba(0,0,0,0.75)); }
+
+.factions { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.faction { padding: 22px; clip-path: var(--cut); background: var(--panel); border-top: 3px solid var(--c); }
+.faction h3 { margin: 0 0 6px; color: var(--c); letter-spacing: 0.12em; text-transform: uppercase; font-size: 16px; }
+.faction p { margin: 0; color: var(--muted); font-size: 15px; }
+
+.install { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.install ol { margin: 0; padding-left: 20px; color: var(--muted); }
+.install li { margin: 4px 0; }
+.req { color: var(--muted); font-size: 14px; margin-top: 22px; }
+
+.final { text-align: center; padding: 84px 6vw; background: radial-gradient(ellipse at center, rgba(255,178,26,0.12), transparent 65%); }
+.final h2 { margin-bottom: 22px; }
+.final .cta { justify-content: center; }
+
+footer { padding: 28px 6vw 40px; border-top: 1px solid rgba(233, 230, 216, 0.08); color: #6f6a5e; font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+footer a { color: #9a9486; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand"><img src="icons/icon-192.png" alt="Black Silo badge"><span>BlackSilo Studio</span></div>
+    <h1>BLACK SILO<em>END OF DAYS</em></h1>
+    <p class="lead">Real-time strategy, built for your phone. Build a base, command tanks, aircraft and warships, and stop the enemy before their missile leaves the silo.</p>
+    <div class="cta">
+      <a class="btn primary" href="play/">▶ Play now</a>
+      <button class="btn ghost" id="install" hidden>⬇ Install app</button>
+      <p class="install-note" id="install-note"></p>
+    </div>
+  </div>
+</header>
+
+<section>
+  <p class="kicker">The game</p>
+  <h2>Every battle ends one of two ways</h2>
+  <div class="features">
+    <div class="card"><span class="n">01</span><h3>Build your base</h3><p>Gather supplies, raise factories, airfields, defences and research labs. Every structure opens new options.</p></div>
+    <div class="card"><span class="n">02</span><h3>Command a full army</h3><p>Infantry, armour, helicopters, jets and warships, all controlled with simple taps and drags.</p></div>
+    <div class="card"><span class="n">03</span><h3>The great launch</h3><p>Build a nuclear silo and the countdown begins. Hack it, bomb it or storm it before it fires.</p></div>
+    <div class="card"><span class="n">04</span><h3>Online 1v1</h3><p>Challenge your friends in real time. Android and iPhone play together in the same battle.</p></div>
+  </div>
+</section>
+
+<section>
+  <p class="kicker">Battlefields</p>
+  <h2>Valleys, deserts, islands</h2>
+  <div class="gallery">
+    <figure><img src="img/shot-1.jpg" alt="Armoured column on a bridge" loading="lazy"><figcaption>Twin Isles</figcaption></figure>
+    <figure><img src="img/shot-2.jpg" alt="Tank platoon crossing the fields" loading="lazy"><figcaption>Armoured push</figcaption></figure>
+    <figure><img src="img/shot-3.jpg" alt="Two armies clash near the coast" loading="lazy"><figcaption>Contact</figcaption></figure>
+    <figure><img src="img/shot-4.jpg" alt="Warships beside the island bridge" loading="lazy"><figcaption>Naval support</figcaption></figure>
+    <figure><img src="img/shot-5.jpg" alt="A fortified base" loading="lazy"><figcaption>Your base</figcaption></figure>
+    <figure><img src="img/shot-6.jpg" alt="Troops and tanks at the shoreline" loading="lazy"><figcaption>The crossing</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <p class="kicker">Factions</p>
+  <h2>Three ways to win</h2>
+  <div class="factions">
+    <div class="faction" style="--c:#3fb4ff"><h3>Team Alfa</h3><p>Balanced infantry, armour and air power. No weak spots.</p></div>
+    <div class="faction" style="--c:#ffb21a"><h3>Team Beta</h3><p>Slow, heavy and very hard to kill. Concrete fortresses and giant tanks.</p></div>
+    <div class="faction" style="--c:#5cff7a"><h3>Team Gamma</h3><p>Fast, cheap hover machines, drones and energy weapons. Fragile but relentless.</p></div>
+  </div>
+</section>
+
+<section id="get">
+  <p class="kicker">Get the app</p>
+  <h2>Install it on your phone</h2>
+  <div class="install">
+    <div class="card"><h3>Android (Chrome)</h3><ol><li>Tap <b>Install app</b> above, or open Chrome's <b>⋮</b> menu.</li><li>Choose <b>Install app</b> / <b>Add to Home screen</b>.</li><li>Open Black Silo from your home screen.</li></ol></div>
+    <div class="card"><h3>iPhone (Safari)</h3><ol><li>Open this page in <b>Safari</b>.</li><li>Tap <b>Share</b> (the square with an arrow).</li><li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol></div>
+    <div class="card"><h3>Always up to date</h3><p>The app updates itself: new versions arrive the next time you open it. Nothing to download again.</p></div>
+  </div>
+  <p class="req">Best on a 2021 or newer phone with 6 GB RAM (minimum 4 GB, WebGL 2), with an up-to-date Chrome or Safari. Plays in landscape.</p>
+</section>
+
+<section class="final">
+  <h2>Stop the launch.</h2>
+  <div class="cta"><a class="btn primary" href="play/">▶ Play now</a></div>
+</section>
+
+<footer>
+  <span>© 2026 BlackSilo Studio. All rights reserved.</span>
+  <a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="delete-account.html">Delete account</a><a href="mailto:blacksilo.studio@gmail.com">Contact</a>
+</footer>
+
+<script>
+(() => {
+  const btn = document.getElementById('install')
+  const note = document.getElementById('install-note')
+  const installed = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  let deferred = null
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {})
+  if (installed) { note.textContent = 'The app is installed on this phone.'; return }
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; btn.hidden = false; note.textContent = '' })
+  window.addEventListener('appinstalled', () => { btn.hidden = true; note.textContent = 'Installed. Open Black Silo from your home screen.' })
+  if (ios) { btn.hidden = false; btn.onclick = () => { note.textContent = 'In Safari: tap Share (□↑), then "Add to Home Screen".' } ; return }
+  btn.onclick = async () => {
+    if (!deferred) { location.hash = 'get'; return }
+    deferred.prompt()
+    await deferred.userChoice.catch(() => null)
+    deferred = null
+    btn.hidden = true
+  }
+  setTimeout(() => { if (!deferred && !ios) note.textContent = 'To install: open this page in Chrome on Android or Safari on iPhone.' }, 4000)
+})()
+</script>
+</body>
+</html>
