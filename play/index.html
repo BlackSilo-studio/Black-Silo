@@ -972,6 +972,62 @@ button { font: inherit; color: inherit; }
 @media (max-height: 520px) { .pause .sheet { padding-top: 12px; padding-bottom: 12px; max-height: 94vh; } .pause .sheet h2 { margin: 0 0 6px; font-size: 22px; } .pause .sheet .btn { padding: 7px 16px; margin-top: 6px; font-size: 13px; } }
 [dir='rtl'] .btn { letter-spacing: 0; }
 
+/* ─── Campaign ─────────────────────────────────────────────────────────── */
+.camp-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.camp-col { display: flex; flex-direction: column; gap: 6px; }
+.camp-col h3 { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; margin: 0 0 2px; font-size: clamp(13px, 3.6vh, 16px); color: var(--team); letter-spacing: 0.04em; }
+.camp-col h3 .team-dot { background: var(--team); }
+.camp-col h3 small { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; width: 100%; }
+.camp-mis { all: unset; box-sizing: border-box; cursor: pointer; display: flex; flex-direction: column; gap: 2px; padding: 8px 10px; border: 1px solid color-mix(in srgb, var(--team) 45%, transparent); border-left: 3px solid var(--team); background: linear-gradient(165deg, color-mix(in srgb, var(--team) 16%, #121713), #121713 80%); }
+.camp-mis:hover, .camp-mis:focus-visible { border-color: var(--team); }
+.camp-mis em { font-style: normal; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.camp-mis b { font-size: clamp(13px, 3.6vh, 15.5px); color: var(--text); }
+.camp-mis .stars { font-size: 13px; gap: 3px; }
+.camp-mis.locked { opacity: 0.45; cursor: default; }
+@media (max-width: 720px) { .camp-cols { grid-template-columns: 1fr; } }
+
+.screen.brief { background: rgba(6,8,7,0.78); }
+.brief-sheet { border-top-color: var(--team, var(--amber)); width: min(980px, 94vw); padding: 18px 24px; }
+.brief-sheet .brief-kicker { color: var(--team, var(--amber)); margin: 0 0 4px; letter-spacing: 0.18em; text-transform: uppercase; }
+.brief-sheet h2.brief-title { margin: 0 0 2px; font-size: clamp(22px, 6vh, 30px); }
+.brief-place { color: var(--muted) !important; font-size: 12px !important; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px !important; }
+.brief-cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; }
+.brief-body p { margin: 0 0 10px; font-size: 13.5px; }
+.brief-side h3 { margin-top: 0; color: var(--team, var(--amber)); }
+.brief-goals { margin: 0 0 10px; padding-left: 18px; color: var(--text); font-size: 13px; line-height: 1.5; }
+.brief-tip { font-size: 12.5px !important; border-left: 2px solid var(--amber); padding-left: 8px; }
+.brief-tip b { color: var(--amber); }
+.brief-diff .mcard { padding: 6px 8px; min-height: 0; }
+.brief-diff .mcard.on { --team: var(--amber); }
+.brief-btns { display: flex; gap: 8px; margin-top: 12px; }
+.brief-btns .btn { margin: 0 !important; flex: 1; }
+@media (max-height: 520px), (max-width: 720px) {
+  .brief-sheet { padding: 10px 16px; max-height: 96vh; top: 50%; }
+  .brief-sheet .brief-kicker { font-size: 10px; margin-bottom: 2px; }
+  .brief-sheet h2.brief-title { font-size: 20px; }
+  .brief-place { margin-bottom: 6px !important; font-size: 10.5px !important; }
+  .brief-cols { gap: 12px; }
+  .brief-body p { font-size: 12px; margin-bottom: 5px; line-height: 1.4; }
+  .brief-goals { font-size: 12px; margin-bottom: 6px; line-height: 1.35; }
+  .brief-tip { font-size: 11px !important; line-height: 1.35 !important; }
+  .brief-side .mlbl { margin: 6px 0 4px; }
+  .brief-diff .mcard span { display: none; }
+  .brief-diff .mcard b { font-size: 13px; }
+  .brief-btns { margin-top: 8px; }
+  .brief-btns .btn { padding: 9px 10px; font-size: 12px; }
+}
+@media (max-width: 640px) { .brief-cols { grid-template-columns: 1fr; } }
+
+.radio { position: absolute; right: calc(8px + var(--safe-r)); top: calc(60px + var(--safe-t)); width: min(330px, 33vw); background: rgba(12,16,13,0.92); border: 1px solid var(--line-soft); border-left: 3px solid var(--green); padding: 7px 12px 8px; pointer-events: none; display: flex; flex-direction: column; gap: 2px; }
+.radio[data-side="foe"] { border-left-color: var(--red); }
+.radio b { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green); }
+.radio[data-side="foe"] b { color: var(--red); }
+.radio span { font-size: 13px; line-height: 1.4; color: var(--text); }
+.radio.in { animation: radioIn 0.3s ease both; }
+.radio[hidden], .btn[hidden], .icon-btn[hidden] { display: none; }
+@keyframes radioIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@media (max-height: 520px) { .radio { width: min(300px, 34vw); top: calc(56px + var(--safe-t)); padding: 5px 10px 6px; } .radio span { font-size: 11.5px; } }
+
 #errbox{position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#2a0d0d;color:#ffd7d2;font:12px/1.4 monospace;padding:10px;border:1px solid #ff6b5e;border-radius:6px;white-space:pre-wrap;max-height:40vh;overflow:auto;display:none}
 </style>
 <script>
@@ -998,6 +1054,6 @@ button { font: inherit; color: inherit; }
 <div id="ui"></div>
 <div class="tap-start" id="tap-start" hidden><div class="tap-inner"><div class="tap-mark">BLACK SILO <em>END OF DAYS</em></div><div class="tap-cta">Tap anywhere to start</div><div class="tap-sub">Opens in full screen, landscape</div></div></div>
 <div class="rotate-hint">Tip: turn your phone sideways for the best view</div>
-<script type="module" src="./src/main.js?v=141"></script>
+<script type="module" src="./src/main.js?v=143"></script>
 </body>
 </html>
