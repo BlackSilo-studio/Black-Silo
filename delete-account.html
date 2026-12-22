@@ -97,6 +97,8 @@ $('confirm').addEventListener('submit', async ev => {
     const updates = { ['users/' + uid]: null, ['friends/' + uid]: null, ['presence/' + uid]: null, ['invites/' + uid]: null, ['requests/' + uid]: null, ['inbox/' + uid]: null }
     for (const f of friends) updates['friends/' + f + '/' + uid] = null
     if (name) updates['usernames/' + String(name).toLowerCase()] = null
+    // The count of free online battles and the unlock, where they exist.
+    for (const p of ['plays/' + uid, 'full/' + uid]) if ((await D.get(D.ref(db, p)).catch(() => null))?.exists()) updates[p] = null
     await D.update(D.ref(db), updates)
     await user.delete()
     $('confirm').hidden = true

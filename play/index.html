@@ -1089,6 +1089,35 @@ button { font: inherit; color: inherit; }
 .leave-hint { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 90; padding: 9px 18px; border-radius: 999px; background: rgba(10, 14, 12, 0.88); color: #e9efe9; font-size: 14px; pointer-events: none; }
 .leave-hint[hidden] { display: none; }
 
+/* Online pass: free battles left, unlocking with a code, and the studio's own controls. */
+.pass { margin: 12px 0; padding: 12px 14px; border: 1px solid rgba(255, 178, 26, 0.35); background: rgba(255, 178, 26, 0.06); }
+.pass.quiet, .pass.quiet + .pass { margin-top: 6px; }
+.pass.quiet { padding: 0; border: 0; background: none; }
+.pass.on { border-color: rgba(110, 200, 130, 0.4); background: rgba(110, 200, 130, 0.08); }
+.pass.boss { border-color: rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.03); }
+.pass h4 { margin: 0 0 8px; font-size: 15px; color: var(--amber); }
+.pass p { margin: 0 0 10px; font-size: 14px; line-height: 1.5; }
+.pass > :last-child { margin-bottom: 0; }
+.pass-ok b { display: block; color: #8fdc9f; }
+.pass-ok span { color: var(--muted); }
+.pass-pips { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+.pass-pips i { width: 26px; height: 8px; background: var(--amber); }
+.pass-pips i.used { background: rgba(255, 255, 255, 0.16); }
+.pass-pips span { margin-inline-start: 6px; font-size: 13px; color: var(--muted); }
+.pass-code input { text-transform: uppercase; letter-spacing: 0.08em; }
+.pass-code input::placeholder { letter-spacing: 0.08em; }
+.pass a.btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.pass-line { display: block; width: 100%; margin: 0 0 10px; padding: 9px 12px; border: 1px solid rgba(255, 178, 26, 0.35); background: rgba(255, 178, 26, 0.06); color: var(--text); font: inherit; font-size: 14px; text-align: start; }
+.pass-line b, .pass-left b { color: var(--amber); }
+.pass-left { margin: 8px 0; font-size: 14px; color: var(--muted); }
+.pass-made { display: flex; align-items: center; gap: 12px; }
+.pass-made b { font-size: 20px; white-space: nowrap; letter-spacing: 0.08em; user-select: all; -webkit-user-select: all; }
+.pass-price { min-width: 44px; text-align: center; }
+.pass .soc-tag.on { color: #8fdc9f; }
+.pass-made .btn, .pass .soc-row .btn { width: auto; flex: 0 0 auto; }
+.pass > .acct-msg { margin: 0 0 8px; }
+.pass .acct-row { margin-top: 0; }
+
 </style>
 <script>
 (function(){
@@ -1117,6 +1146,6 @@ button { font: inherit; color: inherit; }
 <div id="ui"></div>
 <div class="tap-start" id="tap-start" hidden><div class="tap-inner"><div class="tap-mark">BLACK SILO <em>END OF DAYS</em></div><div class="tap-cta">Tap anywhere to start</div><div class="tap-sub">Opens in full screen, landscape</div></div></div>
 <div class="rotate-hint">Tip: turn your phone sideways for the best view</div>
-<script type="module" src="./src/main.js?v=149"></script>
+<script type="module" src="./src/main.js?v=151"></script>
 </body>
 </html>
