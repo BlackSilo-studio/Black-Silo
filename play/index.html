@@ -1028,6 +1028,31 @@ button { font: inherit; color: inherit; }
 @keyframes radioIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 @media (max-height: 520px) { .radio { width: min(300px, 34vw); top: calc(56px + var(--safe-t)); padding: 5px 10px 6px; } .radio span { font-size: 11.5px; } }
 
+/* ⓘ info badges on cards and the info card they open */
+.tw { position: relative; flex: 0 0 84px; width: 84px; min-width: 0; display: flex; }
+.tw > .cmd.photo { flex: 1 1 auto; width: 100%; min-width: 0; overflow: hidden; }
+.tw.up { flex: 0 0 auto; }
+.cmds.two .tw.up, .cmds.three .tw.up { flex: 0 0 104px; }
+.tw.up > .cmd { flex: 1 1 auto; }
+.info-i { position: absolute; z-index: 3; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: rgba(10, 12, 10, 0.78); border: 1px solid #8fb7ff; color: #cfe0ff; font: italic 700 12px/16px Georgia, serif; text-align: center; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.6); }
+.info-i::after { content: ''; position: absolute; inset: -9px; }
+.card-head .info-i { position: relative; display: inline-block; top: -1px; left: 6px; vertical-align: middle; }
+.info-pop { position: absolute; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.45); }
+.info-pop[hidden] { display: none; }
+.ip-box { position: relative; width: min(460px, 92vw); max-height: 86vh; overflow-y: auto; background: #161a15; border: 1px solid #4a5640; border-top: 3px solid var(--amber); border-radius: 6px; padding: 14px 16px 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.6); color: #e8e4d8; }
+.ip-x { position: absolute; top: 6px; right: 6px; width: 34px; height: 34px; border: 0; border-radius: 4px; background: #262c24; color: #ddd; font-size: 16px; cursor: pointer; }
+.ip-pic { position: relative; float: left; width: 96px; aspect-ratio: 4 / 3; margin: 2px 12px 6px 0; overflow: hidden; border: 1px solid #3c4636; border-radius: 4px; background: #0d100d; }
+.ip-pic .ph, .ip-pic svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ip-pic svg { padding: 18%; box-sizing: border-box; color: var(--amber); }
+.ip-body h3 { margin: 0 40px 4px 0; font-size: 17px; letter-spacing: 0.03em; color: var(--amber); }
+.ip-role { margin: 0 0 8px; font-size: 13.5px; line-height: 1.4; color: #cfc9bb; }
+.ip-body table { clear: both; width: 100%; border-collapse: collapse; font-size: 13px; }
+.ip-body th { text-align: left; font-weight: 600; color: #9aa58f; padding: 4px 8px 4px 0; white-space: nowrap; vertical-align: top; border-top: 1px solid #2b3228; }
+.ip-body td { padding: 4px 0; border-top: 1px solid #2b3228; }
+[dir="rtl"] .ip-body th { text-align: right; padding: 4px 0 4px 8px; }
+[dir="rtl"] .ip-x { right: auto; left: 6px; }
+.card-head .info-i { text-transform: none; }
+
 #errbox{position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#2a0d0d;color:#ffd7d2;font:12px/1.4 monospace;padding:10px;border:1px solid #ff6b5e;border-radius:6px;white-space:pre-wrap;max-height:40vh;overflow:auto;display:none}
 </style>
 <script>
@@ -1054,6 +1079,6 @@ button { font: inherit; color: inherit; }
 <div id="ui"></div>
 <div class="tap-start" id="tap-start" hidden><div class="tap-inner"><div class="tap-mark">BLACK SILO <em>END OF DAYS</em></div><div class="tap-cta">Tap anywhere to start</div><div class="tap-sub">Opens in full screen, landscape</div></div></div>
 <div class="rotate-hint">Tip: turn your phone sideways for the best view</div>
-<script type="module" src="./src/main.js?v=144"></script>
+<script type="module" src="./src/main.js?v=148"></script>
 </body>
 </html>
