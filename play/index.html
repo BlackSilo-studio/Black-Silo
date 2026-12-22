@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.gstatic.com https://apis.google.com https://*.firebasedatabase.app https://*.firebaseio.com; connect-src 'self' data: blob: https://cdn.jsdelivr.net https://www.gstatic.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com https://apis.google.com https://*.metered.live; img-src 'self' data: blob:; media-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; worker-src 'self' blob:; frame-src https://*.firebaseapp.com https://apis.google.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://*.firebasedatabase.app https://*.firebaseio.com; connect-src 'self' data: blob: https://www.gstatic.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseio.com wss://*.firebaseio.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.googleapis.com https://apis.google.com https://*.metered.live; img-src 'self' data: blob:; media-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; worker-src 'self' blob:; frame-src https://*.firebaseapp.com https://apis.google.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 
 <meta charset="UTF-8">
@@ -13,7 +13,6 @@
 <meta name="x5-orientation" content="landscape">
 <meta name="full-screen" content="yes">
 <title>Black Silo: End of Days</title>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
 <style>/* Bundled Manus CC0 English and Simplified Chinese typography. */
 /* Arabic letters (menus in Arabic): Cairo, SIL Open Font License 1.1. */
 @font-face {
@@ -376,7 +375,7 @@ button { font: inherit; color: inherit; }
 @media (max-height: 380px) {
   /* Short window: field orders show only the current objective, and the left column tightens. */
   .orders { width: 180px; top: calc(52px + var(--safe-t)); }
-  .orders-head { padding: 4px 8px; }
+  .orders-head { padding: 7px 8px 5px; min-height: 24px; box-sizing: border-box; }
   .orders ol { padding: 0 8px 5px 22px; }
   .orders li:not(.current) { display: none; }
   .minimap canvas { width: 104px; height: 104px; }
@@ -498,7 +497,7 @@ button { font: inherit; color: inherit; }
 .screen.title[data-open="team"] [data-box="team"], .screen.title[data-open="battle"] [data-box="battle"], .screen.title[data-open="campaign"] [data-box="campaign"], .screen.title[data-open="account"] [data-box="account"] { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity 0.18s, transform 0.24s, visibility 0s; }
 .screen.title[data-open="team"] :is(.menu-info, .menu-tag, .title-fs, .title-hint, .lang-sw), .screen.title[data-open="battle"] :is(.menu-info, .menu-tag, .title-fs, .title-hint, .lang-sw), .screen.title[data-open="campaign"] :is(.menu-info, .menu-tag, .title-fs, .title-hint, .lang-sw), .screen.title[data-open="account"] :is(.menu-info, .menu-tag, .title-fs, .title-hint, .lang-sw) { opacity: 0; pointer-events: none; }
 .menu-panel h2 { display: flex; align-items: center; font-size: 12px; letter-spacing: 0.3em; color: var(--amber); text-transform: uppercase; margin: 0 0 4px; font-weight: 700; }
-.panel-x { margin-left: auto; background: none; border: none; color: var(--muted); font-size: 18px; width: 40px; height: 34px; cursor: pointer; }
+.panel-x { margin-inline-start: auto; background: none; border: none; color: var(--muted); font-size: 18px; width: 40px; height: 34px; cursor: pointer; }
 .mlbl { font-size: 9.5px; letter-spacing: 0.28em; color: var(--muted); text-transform: uppercase; margin: 8px 0 5px; }
 .mgrid { display: grid; gap: 8px; }
 .mgrid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -957,7 +956,6 @@ button { font: inherit; color: inherit; }
 [dir='rtl'] { text-align: right; }
 [dir='rtl'] h2, [dir='rtl'] h3, [dir='rtl'] .menu-item b, [dir='rtl'] .menu-deploy, [dir='rtl'] .mlbl { letter-spacing: 0; }
 [dir='rtl'] .menu-item { text-align: right; }
-[dir='rtl'] .menu-panel h2 .panel-x { margin-left: 0; margin-right: auto; }
 [dir='rtl'] .keys li, [dir='rtl'] .counters li, [dir='rtl'] .teams-list li { text-align: right; }
 [dir='rtl'] .row { flex-direction: row; }
 [dir='rtl'] p, [dir='rtl'] li { line-height: 1.75; }
@@ -1031,9 +1029,28 @@ button { font: inherit; color: inherit; }
 /* ⓘ info badges on cards and the info card they open */
 .tw { position: relative; flex: 0 0 84px; width: 84px; min-width: 0; display: flex; }
 .tw > .cmd.photo { flex: 1 1 auto; width: 100%; min-width: 0; overflow: hidden; }
-.tw.up { flex: 0 0 auto; }
+.tw.up { flex: 0 0 auto; width: auto; }
 .cmds.two .tw.up, .cmds.three .tw.up { flex: 0 0 104px; }
-.tw.up > .cmd { flex: 1 1 auto; }
+.tw.up > .cmd.upg { flex: 0 0 128px; }
+/* The badge sits in the corner; an upgrade's name starts clear of it. */
+.tw.up > .cmd.upg b { padding-left: 16px; }
+[dir='rtl'] .tw.up > .cmd.upg b { padding-left: 0; padding-right: 16px; }
+/* Phones held sideways: names and prices large enough to read at arm's length. */
+@media (max-height: 520px) {
+  .card-body .tw.up > .cmd.upg { flex: 0 0 106px; }
+  .tw { flex-basis: 76px; width: 76px; }
+  .cmd.photo .cap b { font-size: 10px; }
+  .cmd.photo .cap small, .cmd.photo.locked .cap small { font-size: 9.5px; }
+  .cmd b { font-size: 10px; }
+  .cmd span { font-size: 9.5px; }
+  .card.compact .cmds.three .cmd b { font-size: 10.5px; }
+  .cmd.sell { flex-basis: 64px; }
+}
+@media (max-height: 520px) and (max-width: 760px) { .card.compact .cmds.three .cmd { flex-basis: 72px; } .card.compact .cmds.three .cmd b { font-size: 10px; } }
+/* A building's name goes under its picture, never beside it. */
+.card-head > .building-heading { display: flex; flex-direction: column; align-items: flex-start; }
+/* Keyboard hints are for keyboards. */
+@media (pointer: coarse) { .qbtn span { display: none; } .qbtn { min-height: 36px; display: flex; align-items: center; justify-content: center; } }
 .info-i { position: absolute; z-index: 3; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: rgba(10, 12, 10, 0.78); border: 1px solid #8fb7ff; color: #cfe0ff; font: italic 700 12px/16px Georgia, serif; text-align: center; cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,0.6); }
 .info-i::after { content: ''; position: absolute; inset: -9px; }
 .card-head .info-i { position: relative; display: inline-block; top: -1px; left: 6px; vertical-align: middle; }
@@ -1053,13 +1070,34 @@ button { font: inherit; color: inherit; }
 [dir="rtl"] .ip-x { right: auto; left: 6px; }
 .card-head .info-i { text-transform: none; }
 
-#errbox{position:fixed;left:8px;right:8px;bottom:8px;z-index:99999;background:#2a0d0d;color:#ffd7d2;font:12px/1.4 monospace;padding:10px;border:1px solid #ff6b5e;border-radius:6px;white-space:pre-wrap;max-height:40vh;overflow:auto;display:none}
+/* Very short screens (small Androids, browser bars showing): the whole menu fits, clear of the build line. */
+@media (max-height: 384px) {
+  .menu-rail { gap: 2px; top: calc(8px + var(--safe-t)); bottom: calc(18px + var(--safe-b)); }
+  .menu-rail .brand { margin-bottom: 3px; }
+  .menu-rail .brand-logo { width: 42px; height: 42px; }
+  .menu-item { height: 31px; }
+  .menu-deploy { height: 38px; }
+}
+@media (max-height: 340px) {
+  .menu-rail { gap: 1px; top: calc(4px + var(--safe-t)); }
+  .menu-rail .brand-logo { width: 34px; height: 34px; }
+  .menu-item { height: 28px; }
+  .menu-deploy { height: 34px; }
+}
+
+/* The phone's Back button on the main menu: one more press leaves the game. */
+.leave-hint { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 90; padding: 9px 18px; border-radius: 999px; background: rgba(10, 14, 12, 0.88); color: #e9efe9; font-size: 14px; pointer-events: none; }
+.leave-hint[hidden] { display: none; }
+
 </style>
 <script>
 (function(){
-  function show(m){var b=document.getElementById('errbox');if(!b){b=document.createElement('div');b.id='errbox';document.body.appendChild(b)}b.style.display='block';b.textContent+=(b.textContent?'\n':'')+'Error: '+m}
-  window.addEventListener('error',function(e){if(/firebase-/.test(e.filename||'')&&/reading 'hidden'/.test(e.message||''))return;show((e.message||'')+' '+(e.filename||'').split('/').pop()+':'+(e.lineno||''))});
-  window.addEventListener('unhandledrejection',function(e){var r=e.reason;show(r&&r.stack?r.stack.split('\n').slice(0,3).join(' | '):String(r))});
+  var done=false;
+  function fail(){if(done||document.querySelector('#ui .screen'))return;done=true;var u=document.getElementById('ui');if(!u)return;
+    u.innerHTML='<div class="fatal"><div><h2>Could not load the game</h2><p>A download was interrupted. Check your connection and try again.</p><button class="btn primary" type="button">Retry</button></div></div>';
+    u.querySelector('button').onclick=function(){location.reload()}}
+  window.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='SCRIPT')fail();else if(!document.querySelector('#ui .screen'))setTimeout(fail,1500)},true);
+  window.addEventListener('unhandledrejection',function(){if(!document.querySelector('#ui .screen'))setTimeout(fail,1500)});
 })();
 </script>
 <link rel="manifest" href="../manifest.webmanifest">
@@ -1079,6 +1117,6 @@ button { font: inherit; color: inherit; }
 <div id="ui"></div>
 <div class="tap-start" id="tap-start" hidden><div class="tap-inner"><div class="tap-mark">BLACK SILO <em>END OF DAYS</em></div><div class="tap-cta">Tap anywhere to start</div><div class="tap-sub">Opens in full screen, landscape</div></div></div>
 <div class="rotate-hint">Tip: turn your phone sideways for the best view</div>
-<script type="module" src="./src/main.js?v=148"></script>
+<script type="module" src="./src/main.js?v=149"></script>
 </body>
 </html>
