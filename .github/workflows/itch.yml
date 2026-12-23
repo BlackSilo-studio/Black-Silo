@@ -1,0 +1,34 @@
+# After every update of the game on the website, send the same game to itch.io.
+name: Update itch.io
+on:
+  push:
+    branches: [main]
+    paths: ['play/**', '.github/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: itch
+  cancel-in-progress: true
+jobs:
+  itch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the itch.io edition
+        run: |
+          python3 .github/itch_edition.py play itch
+          echo "BUILD=$(grep -oE '[?]v=[0-9]+' itch/index.html | head -1 | tr -dc 0-9)" >> "$GITHUB_ENV"
+      - name: Send it to itch.io
+        run: |
+          if [ -z "$BUTLER_API_KEY" ]; then
+            echo "::notice::The itch.io key is not set yet, so nothing was sent."
+            exit 0
+          fi
+          curl -fsSL --retry 3 -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q butler.zip -d butler
+          chmod +x butler/butler
+          ./butler/butler push itch blacksilo/black-silo:html5 --userversion "$BUILD"
