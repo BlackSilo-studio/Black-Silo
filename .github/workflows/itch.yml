@@ -1,4 +1,5 @@
 # After every update of the game on the website, send the same game to itch.io.
+# The page itself (text, pictures, visibility) is looked after on itch.io; only the game file is sent.
 name: Update itch.io
 on:
   push:
