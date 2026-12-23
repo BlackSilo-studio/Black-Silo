@@ -18,7 +18,7 @@ jobs:
     env:
       BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Make the itch.io edition
         run: |
           python3 .github/itch_edition.py play itch
@@ -32,4 +32,9 @@ jobs:
           curl -fsSL --retry 3 -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
           unzip -q butler.zip -d butler
           chmod +x butler/butler
-          ./butler/butler push itch blacksilo/black-silo:html5 --userversion "$BUILD"
+          # Ask itch.io for the page's address instead of guessing it: it can be changed there.
+          curl -fsSL --retry 3 -H "Authorization: Bearer $BUTLER_API_KEY" https://api.itch.io/profile/games -o games.json
+          TARGET="$(python3 .github/itch_target.py games.json)"
+          rm games.json
+          echo "Sending build $BUILD to $TARGET"
+          ./butler/butler push itch "$TARGET:html5" --userversion "$BUILD"
